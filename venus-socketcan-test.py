@@ -126,7 +126,7 @@ class SocketCanNode:
 		if not silent:
 			print_cmd(self._name + ":" + self._can_if + "$ " + command)
 		if self.ssh:
-			_stdin, stdout, _stderr = self.ssh.exec_command(command + " &2>1", timeout=timeout)
+			_stdin, stdout, _stderr = self.ssh.exec_command(command + " 2>&1", timeout=timeout)
 			ret = stdout.read().decode('utf-8')
 			exit_code = stdout.channel.recv_exit_status()
 			if exit_code != 0:
